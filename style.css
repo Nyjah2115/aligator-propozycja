@@ -25,10 +25,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:3px}
 .info{height:28px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#c9d2cb;white-space:nowrap}
 
-/* pierwszy ekran: człowiek na dachu */
-.hero{--ekran:calc(100svh - 28px);position:relative;height:var(--ekran);min-height:460px;overflow:hidden;background:#46669a}
+/* pierwszy ekran: mycie i malowanie na zmianę */
+.hero{position:relative;height:calc(100svh - 28px);min-height:460px;overflow:hidden;background:#2c3a1d}
+.film,.film img,.film video{position:absolute;inset:0;width:100%;height:100%}
+.film img,.film video{object-fit:cover;object-position:42% 40%}
+.film video{opacity:0;transition:opacity .5s}.film video.gra{opacity:1}
+
+/* człowiek na dachu (Bochnia): chmury płyną, spod lancy idzie mgła */
+.nadachu{--ekran:100svh;position:relative;height:var(--ekran);min-height:460px;overflow:hidden;background:#46669a;margin-bottom:104px}
 .scena{--w:max(100vw,122svh);position:absolute;width:var(--w);aspect-ratio:3/4;
- /* stopy (76,5% wysokości zdjęcia) nad napisem, ale pętla węża (42,9%) nigdy nie wyżej niż 44 px od góry */
+ /* pętla węża (42,9% wysokości zdjęcia) nigdy nie wyżej niż 44 px od góry */
  top:max(calc(var(--w)*-.572 + 44px),min(calc(var(--w)*-.5),calc(var(--ekran) - 130px - var(--w)*1.02)));
  left:calc((100vw - var(--w))*.6)}
 .scena img,.scena canvas{position:absolute;left:0;top:0;width:100%;height:auto}
@@ -71,7 +77,7 @@ h1{font-weight:400;font-size:clamp(30px,3vw,52px);line-height:1.12;letter-spacin
 /* pion: człowiek większy i cały nad napisem */
 @media (max-aspect-ratio:4/5){
  .gorny:before{content:"";position:absolute;inset:0 0 -70px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(14,24,38,.26),rgba(14,24,38,.22) 55%,rgba(14,24,38,0))}
- .scena{--h:max(116svh,min(960px,138svh));--w:max(100vw,calc(var(--h)*.75));top:auto;bottom:0;left:max(calc(100vw - var(--w)),min(0px,calc(52vw - var(--w)*.605)))}
+ .nadachu{height:125vw;min-height:0}.scena{--w:128vw;top:auto;bottom:0;left:-26vw}
 }
 /* telefon poziomo */
 @media (max-height:480px) and (orientation:landscape){
@@ -83,7 +89,7 @@ main{background:#fff;color:#141a16}
 h2{font-weight:400;font-size:clamp(34px,4.4vw,66px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
 h3{font-weight:400;font-size:clamp(25px,2.3vw,34px);line-height:1.15;letter-spacing:-.02em}
 main p,dd{font-size:17px;line-height:1.5;color:#46504a}
-main img,video{width:100%;height:auto}
+main img,.dron{width:100%;height:auto}
 [id]{scroll-margin-top:20px}
 .wstep{padding:110px 44px 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .wstep p{padding-bottom:8px}
@@ -159,6 +165,7 @@ footer a{padding:8px 0}footer a:hover{text-decoration:underline;text-underline-o
  .dwa article+article .para figure:first-child figcaption,.dwa article+article .opis{padding-left:18px}
  .opis>div,.dwa .opis>div{padding:8px 0 0}
  .nierowna figure+figure img{aspect-ratio:1;object-fit:cover;object-position:50% 62%}
+ .nadachu{margin-bottom:72px}
  .dron{aspect-ratio:4/5;object-position:68% 50%;margin-bottom:72px}
  .kadr .opis{padding-bottom:90px}.znak{bottom:14px;font-size:17px}.lewy{left:18px}.prawy{right:18px}
  .siatka{display:block}
@@ -175,4 +182,4 @@ footer a{padding:8px 0}footer a:hover{text-decoration:underline;text-underline-o
  .stale.wid{transform:none;visibility:visible}
 }
 @media (max-height:480px) and (orientation:landscape){.kadr .opis{padding:10px 20px 12px}.kadr .opis p:last-child{display:none}}
-@media (prefers-reduced-motion:reduce){.niebo,.menu[open]{animation:none}html{scroll-behavior:auto}.myjka{height:auto}.kadr{position:static}}
+@media (prefers-reduced-motion:reduce){.film video{display:none}.niebo,.menu[open]{animation:none}html{scroll-behavior:auto}.myjka{height:auto}.kadr{position:static}}

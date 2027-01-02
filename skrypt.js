@@ -28,6 +28,17 @@ if (!spokoj) {
   addEventListener("scroll", zamow, { passive: true }); addEventListener("resize", zamow); myj();
 }
 
+// Film na pierwszym ekranie: pionowy na telefonie, poziomy na komputerze. Zanim ruszy, widać pierwszą klatkę.
+const film = document.querySelector(".film video"), pion = matchMedia("(max-aspect-ratio: 4/5)");
+if (!spokoj) {
+  let naEkranie = true;
+  const graj = () => naEkranie ? film.play().catch(() => {}) : film.pause();
+  const wczytaj = () => { film.classList.remove("gra"); film.src = pion.matches ? film.dataset.tel : film.dataset.pc; graj(); };
+  film.muted = true; film.addEventListener("playing", () => film.classList.add("gra"));
+  pion.addEventListener("change", wczytaj); wczytaj();
+  new IntersectionObserver(e => { naEkranie = e[0].isIntersecting; graj(); }).observe(film);
+}
+
 // Film z drona gra tylko wtedy, gdy go widać
 const dron = document.querySelector(".dron");
 if (spokoj) dron.controls = true;
